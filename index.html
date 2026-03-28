@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhysioHub — Rehabilitation & Fitness · Gujranwala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── HERO ── */
+.hero{background:var(--dark);min-height:92vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px 5%;gap:60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 50%,rgba(11,94,78,0.12) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(139,26,58,0.07) 0%,transparent 60%);pointer-events:none}
+.h-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(201,148,58,0.08);border:1px solid rgba(201,148,58,0.2);padding:6px 16px 6px 10px;border-radius:30px;margin-bottom:28px}
+.h-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.h-eyebrow span{color:var(--gold2);font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase}
+h1.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5.5vw,72px);color:#fff;font-weight:700;line-height:1.05;margin-bottom:20px;letter-spacing:-1px}
+h1.hero-title em{color:var(--em3);font-style:italic;display:block}
+.hero-desc{color:rgba(255,255,255,0.45);font-size:16px;line-height:1.8;margin-bottom:36px;font-weight:300;max-width:480px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.btn-primary{background:var(--em2);color:#fff;padding:13px 26px;border-radius:9px;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;letter-spacing:.2px}
+.btn-primary:hover{background:var(--em3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(18,168,130,0.25)}
+.btn-wa{background:var(--wa2);color:#fff;padding:13px 26px;border-radius:9px;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-wa:hover{background:var(--wa);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.55);padding:13px 26px;border-radius:9px;font-size:14px;font-weight:400;border:1px solid rgba(255,255,255,0.14);cursor:pointer;transition:.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.35);color:#fff}
+.hero-stats{display:flex;gap:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.065)}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:38px;color:#fff;font-weight:700;line-height:1}
+.hs-num sup{font-size:18px;color:var(--gold)}
+.hs-label{color:rgba(255,255,255,0.28);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;margin-top:5px}
+/* Hero right — review card */
+.hero-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;position:relative;z-index:2}
+.hc-rating{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.065)}
+.hc-num{font-family:'Cormorant Garamond',serif;font-size:52px;color:#fff;font-weight:700;line-height:1}
+.hc-stars{color:var(--gold);font-size:18px;margin-bottom:4px}
+.hc-cnt{color:rgba(255,255,255,0.3);font-size:12px}
+.rev{background:rgba(255,255,255,0.03);border-radius:10px;padding:13px;border-left:2px solid var(--em2);margin-bottom:10px}
+.rev:last-child{margin-bottom:0}
+.rev-text{color:rgba(255,255,255,0.55);font-size:12.5px;line-height:1.65;margin-bottom:8px}
+.rev-by{display:flex;align-items:center;gap:7px}
+.rev-av{width:22px;height:22px;border-radius:50%;background:var(--em2);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700}
+.rev-name{color:rgba(255,255,255,0.28);font-size:11px}
+/* ── VOICE SECTION ── */
+#voice{background:var(--dark2);padding:80px 5%;position:relative;overflow:hidden}
+#voice::before{content:'';position:absolute;left:-120px;top:-120px;width:500px;height:500px;border-radius:50%;background:rgba(11,94,78,0.05);pointer-events:none}
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:2}
+.vi-label{color:var(--gold2);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.vi-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);color:#fff;font-weight:700;line-height:1.1;margin-bottom:14px}
+.vi-desc{color:rgba(255,255,255,0.38);font-size:14.5px;line-height:1.8;margin-bottom:28px}
+.vfeats{display:flex;flex-direction:column;gap:14px}
+.vfeat{display:flex;gap:12px;align-items:flex-start}
+.vf-icon{width:28px;height:28px;background:rgba(18,168,130,0.12);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.vf-icon svg{width:13px;height:13px;stroke:var(--em3);fill:none;stroke-width:2}
+.vf-icon.wa-ic{background:rgba(37,211,102,0.1)}
+.vf-icon.wa-ic svg{stroke:var(--wa)}
+.vf-text{color:rgba(255,255,255,0.42);font-size:13.5px;line-height:1.65}
+.vf-text strong{color:rgba(255,255,255,0.78);font-weight:500}
+/* VOICE WIDGET */
+.vw{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:28px}
+.vw-top{text-align:center;margin-bottom:20px}
+.vw-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.15);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+.vw-badge-dot{width:6px;height:6px;background:var(--wa);border-radius:50%;animation:pulse 2s infinite}
+.vw-badge span{color:var(--wa);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+.wave-wrap{display:flex;align-items:center;justify-content:center;gap:3px;height:28px;margin-bottom:16px}
+.wbar{width:3px;background:var(--em3);border-radius:2px;height:3px;transition:.3s}
+.wbar.active{animation:wave var(--d,.5s) ease-in-out infinite alternate}
+.wbar.sp{animation:wave var(--d,.5s) ease-in-out infinite alternate;background:var(--wa)}
+@keyframes wave{from{height:3px}to{height:22px}}
+.wbar:nth-child(1){--d:.42s}.wbar:nth-child(2){--d:.31s}.wbar:nth-child(3){--d:.52s}
+.wbar:nth-child(4){--d:.28s}.wbar:nth-child(5){--d:.46s}.wbar:nth-child(6){--d:.58s}
+.wbar:nth-child(7){--d:.38s}.wbar:nth-child(8){--d:.49s}.wbar:nth-child(9){--d:.33s}
+.orb-shell{position:relative;width:110px;height:110px;margin:0 auto 18px}
+.orb-ring1,.orb-ring2{position:absolute;border-radius:50%;border:1px solid rgba(18,168,130,0.12);animation:ringpulse 2.8s ease infinite}
+.orb-ring1{inset:-14px}.orb-ring2{inset:-28px;animation-delay:.7s}
+@keyframes ringpulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:.1;transform:scale(1.04)}}
+.orb{width:110px;height:110px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;border:2px solid rgba(18,168,130,0.25);position:relative;z-index:1}
+.orb:hover:not(.thinking){transform:scale(1.06);box-shadow:0 0 0 6px rgba(18,168,130,0.08)}
+.orb.listening{background:var(--rose);border-color:rgba(212,40,90,0.45);box-shadow:0 0 0 10px rgba(212,40,90,0.07)}
+.orb.speaking{background:var(--wa3);border-color:rgba(37,211,102,0.35);box-shadow:0 0 0 10px rgba(37,211,102,0.06)}
+.orb.thinking{background:#111e17;border-color:rgba(201,148,58,0.28);cursor:default}
+.orb svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.5}
+.vw-status{color:rgba(255,255,255,0.75);font-size:13px;font-weight:500;margin-bottom:4px}
+.vw-hint{color:rgba(255,255,255,0.22);font-size:11px;margin-bottom:14px}
+.tts-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.tts-label{color:rgba(255,255,255,0.3);font-size:11px}
+.tts-tog{appearance:none;width:34px;height:19px;background:rgba(255,255,255,0.1);border-radius:10px;cursor:pointer;position:relative;transition:.2s;border:none;outline:none}
+.tts-tog::after{content:'';position:absolute;left:2px;top:2.5px;width:14px;height:14px;background:#fff;border-radius:50%;transition:.2s}
+.tts-tog:checked{background:var(--wa)}
+.tts-tog:checked::after{left:18px}
+.live-txt{background:rgba(0,0,0,0.18);border-radius:7px;padding:7px 11px;margin-bottom:8px;font-family:'Noto Nastaliq Urdu',serif;direction:rtl;color:rgba(255,255,255,0.35);font-size:13px;font-style:italic;display:none;min-height:30px}
+.live-txt.on{display:block}
+.chat-box{max-height:200px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.chat-box::-webkit-scrollbar{width:2px}
+.chat-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:1px}
+.bubble{padding:10px 14px;border-radius:12px;font-size:13px;max-width:88%;line-height:1.7}
+.bubble.urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-size:14px}
+.bubble.agent{background:rgba(7,94,84,0.3);color:rgba(255,255,255,0.82);align-self:flex-start;border-bottom-left-radius:3px}
+.bubble.user{background:rgba(139,26,58,0.25);color:rgba(255,255,255,0.8);align-self:flex-end;border-bottom-right-radius:3px}
+.bubble.err{background:rgba(180,60,0,0.18);color:rgba(255,195,140,0.9);align-self:center;font-size:12px;border-radius:8px}
+.bubble.wa-sent{background:rgba(37,211,102,0.1);color:rgba(37,211,102,0.82);align-self:center;font-size:12px;border-radius:8px;border:1px solid rgba(37,211,102,0.18);display:flex;align-items:center;gap:6px}
+.quick-btns{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px}
+.qb{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.44);padding:6px 11px;border-radius:20px;font-size:12px;cursor:pointer;transition:.2s;font-family:'Noto Nastaliq Urdu',serif;direction:rtl}
+.qb:hover{background:rgba(37,211,102,0.09);border-color:rgba(37,211,102,0.2);color:rgba(255,255,255,0.85)}
+.api-note{color:rgba(255,255,255,0.16);font-size:10.5px;text-align:center;line-height:1.6}
+.api-note a{color:var(--gold2);text-decoration:none}
+/* ── SERVICES PREVIEW ── */
+#services-prev{background:#fff;padding:80px 5%}
+.section-head{text-align:center;margin-bottom:52px}
+.sec-eyebrow{color:var(--em3);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.5vw,44px);color:var(--t1);font-weight:700;line-height:1.1;margin-bottom:12px}
+.sec-desc{color:var(--t2);font-size:15px;line-height:1.75;max-width:520px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.svc-card{background:var(--ivory);border:1px solid rgba(0,0,0,0.055);border-radius:14px;padding:26px;transition:.3s;position:relative;overflow:hidden}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--em2);transform:scaleX(0);transform-origin:left;transition:.35s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(11,94,78,0.1)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-icon{width:46px;height:46px;background:rgba(11,94,78,0.07);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.svc-icon svg{width:22px;height:22px;stroke:var(--em2);fill:none;stroke-width:1.8}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--t1);margin-bottom:7px}
+.svc-desc{color:var(--t3);font-size:13px;line-height:1.65}
+.center-btn{text-align:center}
+@media(max-width:860px){
+  .hero,.voice-grid{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6 2 3 6 3 10c0 5 4 8 9 10 5-2 9-5 9-10 0-4-3-8-9-8z"/><path d="M12 7v5l3 3"/></svg></div>
+    <div class="logo-text">PhysioHub <small>Rehabilitation & Fitness</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="booking.html">Book</a></li>
+  </ul>
+  <a href="https://wa.me/923010704003?text=السلام علیکم! مجھے PhysioHub سے رابطہ کرنا ہے۔" class="nav-wa" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0zm0 21.818a9.814 9.814 0 01-5.026-1.381l-.36-.213-3.755.98 1.003-3.648-.235-.374A9.787 9.787 0 012.182 12c0-5.42 4.41-9.818 9.823-9.818 5.414 0 9.823 4.398 9.823 9.818 0 5.421-4.41 9.818-9.823 9.818z"/></svg>
+    WhatsApp
+  </a>
+  <button class="ham" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="locations.html">Locations</a>
+  <a href="booking.html">Book Appointment</a>
+</div>
+
+<!-- AVAILABILITY BAR -->
+<div class="avail-bar">
+  <div>Today's slots — <strong>People's Colony Branch</strong> · Opens 11:00 AM</div>
+  <div class="slots">
+    <span class="slot" onclick="bookSlot('11:00 AM')">11:00 AM</span>
+    <span class="slot" onclick="bookSlot('12:30 PM')">12:30 PM</span>
+    <span class="slot taken">2:00 PM</span>
+    <span class="slot" onclick="bookSlot('4:00 PM')">4:00 PM</span>
+    <span class="slot" onclick="bookSlot('6:00 PM')">6:00 PM</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="h-eyebrow"><div class="h-dot"></div><span>Gujranwala's #1 Physio Centre</span></div>
+    <h1 class="hero-title">Recover Stronger.<em>Live Better.</em></h1>
+    <p class="hero-desc">Expert physiotherapy for orthopedic, pediatric, sports, stroke and geriatric patients in Gujranwala. Speak Urdu to our AI agent — booking confirmed straight to WhatsApp.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('voice').scrollIntoView({behavior:'smooth'})">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+        Book by Voice (Urdu)
+      </button>
+      <a href="https://wa.me/923010704003?text=السلام علیکم! اپوائنٹمنٹ بک کرنی ہے۔" class="btn-wa" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0zm0 21.818a9.814 9.814 0 01-5.026-1.381l-.36-.213-3.755.98 1.003-3.648-.235-.374A9.787 9.787 0 012.182 12c0-5.42 4.41-9.818 9.823-9.818 5.414 0 9.823 4.398 9.823 9.818 0 5.421-4.41 9.818-9.823 9.818z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="tel:03010704003" class="btn-ghost">📞 0301 070 4003</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">4.9<sup>★</sup></div><div class="hs-label">Rating</div></div>
+      <div><div class="hs-num">51<sup>+</sup></div><div class="hs-label">Reviews</div></div>
+      <div><div class="hs-num">2</div><div class="hs-label">Branches</div></div>
+      <div><div class="hs-num">100<sup>%</sup></div><div class="hs-label">Goal-Oriented</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-rating">
+        <div class="hc-num">4.9</div>
+        <div><div class="hc-stars">★★★★★</div><div class="hc-cnt">51 Google Reviews</div></div>
+      </div>
+      <div class="rev"><div class="rev-text">"Great improvement in mobility and pain relief. Highly recommend!"</div><div class="rev-by"><div class="rev-av">A</div><div class="rev-name">Verified Patient</div></div></div>
+      <div class="rev"><div class="rev-text">"Sessions are goal oriented. Patients feel real progress regularly."</div><div class="rev-by"><div class="rev-av">M</div><div class="rev-name">Verified Patient</div></div></div>
+      <div class="rev"><div class="rev-text">"Friendly staff, clean ambiance, very helpful in recovery!"</div><div class="rev-by"><div class="rev-av">S</div><div class="rev-name">Verified Patient</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE SECTION -->
+<section id="voice">
+  <div class="voice-grid">
+    <div>
+      <div class="vi-label">Gemini AI · Voice In · Voice Out · WhatsApp</div>
+      <h2 class="vi-title">Urdu Voice Booking Agent</h2>
+      <p class="vi-desc">Speak Urdu — our AI agent listens, understands, and responds in spoken Urdu. When complete, your booking details fire straight to WhatsApp.</p>
+      <div class="vfeats">
+        <div class="vfeat">
+          <div class="vf-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+          <div class="vf-text"><strong>Live Urdu speech recognition</strong> — Web Speech API transcribes in real time</div>
+        </div>
+        <div class="vfeat">
+          <div class="vf-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="vf-text"><strong>Agent replies in Urdu voice</strong> — browser TTS speaks every response aloud</div>
+        </div>
+        <div class="vfeat">
+          <div class="vf-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="vf-text"><strong>Gemini AI conversation</strong> — collects name, condition, branch, phone and time naturally</div>
+        </div>
+        <div class="vfeat">
+          <div class="vf-icon wa-ic"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0zm0 21.818a9.814 9.814 0 01-5.026-1.381l-.36-.213-3.755.98 1.003-3.648-.235-.374A9.787 9.787 0 012.182 12c0-5.42 4.41-9.818 9.823-9.818 5.414 0 9.823 4.398 9.823 9.818 0 5.421-4.41 9.818-9.823 9.818z"/></svg></div>
+          <div class="vf-text"><strong>Booking sent to WhatsApp instantly</strong> — formatted summary opens in WhatsApp when done</div>
+        </div>
+      </div>
+    </div>
+    <!-- WIDGET -->
+    <div class="vw">
+      <div class="vw-top">
+        <div class="vw-badge"><div class="vw-badge-dot"></div><span>Live Urdu Agent · Gemini AI</span></div>
+        <div class="wave-wrap">
+          <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+          <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+          <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+        </div>
+        <div class="orb-shell">
+          <div class="orb-ring1"></div><div class="orb-ring2"></div>
+          <div class="orb" id="voiceOrb" onclick="handleOrb()">
+            <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </div>
+        </div>
+        <div class="vw-status" id="vwStatus">Tap mic to start</div>
+        <div class="vw-hint" id="vwHint">اردو میں بات کریں</div>
+        <div class="tts-row">
+          <span class="tts-label">🔊 Agent speaks aloud</span>
+          <input type="checkbox" id="ttsToggle" class="tts-tog" checked>
+        </div>
+      </div>
+      <div class="live-txt" id="liveText"></div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="quick-btns" id="quickBtns">
+        <div class="qb" onclick="sendQuick('اپوائنٹمنٹ بک کرنی ہے')">اپوائنٹمنٹ بک کرنی ہے</div>
+        <div class="qb" onclick="sendQuick('آج کے دستیاب اوقات')">آج کے اوقات</div>
+        <div class="qb" onclick="sendQuick('کھیلوں کی چوٹ کا علاج')">کھیلوں کی چوٹ</div>
+        <div class="qb" onclick="sendQuick('بچوں کا علاج چاہیے')">بچوں کا علاج</div>
+      </div>
+      <div class="api-note">
+        Powered by Gemini AI (Free) · Chrome/Edge recommended<br>
+        <a href="https://aistudio.google.com/apikey" target="_blank">Get free Gemini API key →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section id="services-prev">
+  <div class="section-head">
+    <div class="sec-eyebrow">What We Treat</div>
+    <h2 class="sec-title">Our Services</h2>
+    <p class="sec-desc">Evidence-based physiotherapy for every condition, every stage of life.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6z"/><path d="M9 3v6h6M12 11v6M9 14h6"/></svg></div><div class="svc-name">Orthopedic Rehabilitation</div><p class="svc-desc">Joint, bone and muscle conditions. Post-surgical recovery and injury management.</p></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-6 0-8 2-8 4v2h16v-2c0-2-2-4-8-4z"/></svg></div><div class="svc-name">Pediatric Therapy</div><p class="svc-desc">CP children and delayed developmental milestones in a caring environment.</p></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div class="svc-name">Sports Injury</div><p class="svc-desc">Performance-focused recovery for athletes. Return to sport stronger and faster.</p></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="svc-name">Stroke Rehabilitation</div><p class="svc-desc">Neurological physiotherapy to restore movement and independence after stroke.</p></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div><div class="svc-name">Geriatric Care</div><p class="svc-desc">Musculoskeletal therapy for seniors — balance, strength and quality of life.</p></div>
+    <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></div><div class="svc-name">Fitness Center</div><p class="svc-desc">Supervised exercise programs for strength, mobility and overall wellness.</p></div>
+  </div>
+  <div class="center-btn"><a href="services.html" class="btn-primary" style="display:inline-flex">View All Services →</a></div>
+</section>
+
+<div id="footer-placeholder"></div>
+<a class="wa-float" href="https://wa.me/923010704003?text=السلام علیکم! مجھے PhysioHub سے بات کرنی ہے۔" target="_blank" aria-label="WhatsApp">
+  <div class="wa-badge-float"></div>
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0z"/></svg>
+</a>
+
+<script src="shared.js"></script>
+<script>
+// ╔══════════════════════════════════╗
+// ║  PASTE YOUR FREE GEMINI KEY HERE ║
+// ╚══════════════════════════════════╝
+const GEMINI_KEY = '';  // aistudio.google.com/apikey (FREE)
+const WA_NUMBER = '923447448769';
+
+// ── Slot booking ─────────────────────────
+function bookSlot(time){
+  localStorage.setItem('ph_slot', time);
+  window.location.href = 'booking.html';
+}
+
+// ── Gemini Voice Agent ────────────────────
+const SYSTEM_PROMPT = `You are a warm, professional Urdu-speaking booking assistant for PhysioHub Rehabilitation & Fitness Center in Gujranwala, Pakistan.
+
+STRICT RULES:
+- Reply ONLY in Urdu (Nastaliq script). Zero English words.
+- Keep replies very short: 1-2 sentences max.
+- Be warm, caring and professional.
+
+Clinic info:
+- Phone/WhatsApp: 0301 070 4003
+- Branch 1: People's Colony, Kashmir Road (opposite Model Bazar)
+- Branch 2: Pindi Bypass, Main GT Road
+- Hours: 11:00 AM – 9:00 PM, 7 days
+
+Services: Orthopedic Rehabilitation, Pediatric Therapy (CP children), Sports Injury, Stroke Rehabilitation, Geriatric Care, Fitness Program, General Consultation
+
+Collect ONE AT A TIME in this order:
+1. Full name  2. Condition/service needed  3. Branch preference (1=People's Colony / 2=GT Road)  4. Phone number  5. Preferred date & time
+
+After collecting all 5, confirm warmly in Urdu then on the LAST LINE output ONLY:
+BOOKING_DATA:{"name":"...","service":"...","branch":"...","phone":"...","time":"...","date":"..."}`;
+
+const DEMO_REPLIES = [
+  'السلام علیکم! PhysioHub میں خوش آمدید۔ آپ کا پورا نام کیا ہے؟',
+  'شکریہ! آپ کو کس قسم کے علاج کی ضرورت ہے؟',
+  'کون سی برانچ آپ کے لیے آسان ہے — پیپلز کالونی یا جی ٹی روڈ؟',
+  'آپ کا واٹس ایپ نمبر بتائیں۔',
+  'آپ کس تاریخ اور وقت آنا چاہتے ہیں؟',
+  'بہت اچھا! آپ کی اپوائنٹمنٹ محفوظ ہو گئی۔ ہم جلد رابطہ کریں گے۔\nBOOKING_DATA:{"name":"Demo Patient","service":"General Consultation","branch":"Branch 1 — People\'s Colony","phone":"0300-0000000","time":"11:00 AM","date":"کل"}'
+];
+
+let hist = [], vState = 'idle', demoIdx = 0;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, isListening = false;
+
+function setOrb(s){ document.getElementById('voiceOrb').className = 'orb' + (s !== 'idle' ? ' ' + s : ''); }
+function setSt(s, h){ document.getElementById('vwStatus').textContent = s; if(h !== undefined) document.getElementById('vwHint').textContent = h; }
+function setBars(mode){
+  document.querySelectorAll('.wbar').forEach(b => {
+    b.classList.remove('active','sp');
+    if(mode==='active') b.classList.add('active');
+    else if(mode==='sp') b.classList.add('sp');
+  });
+}
+function addBubble(txt, who, urdu=true){
+  const box = document.getElementById('chatBox');
+  const b = document.createElement('div');
+  b.className = 'bubble ' + who + (urdu ? ' urdu' : '');
+  b.textContent = txt;
+  box.appendChild(b);
+  box.scrollTop = box.scrollHeight;
+}
+
+if(window.speechSynthesis){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+function speak(text){
+  if(!document.getElementById('ttsToggle').checked || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/BOOKING_DATA:\{.*?\}/g,'').trim());
+  u.lang='ur-PK'; u.rate=0.88; u.pitch=1.05;
+  const voices = window.speechSynthesis.getVoices();
+  const uv = voices.find(v => v.lang.startsWith('ur') || v.name.toLowerCase().includes('urdu'));
+  if(uv) u.voice = uv;
+  u.onstart = () => { setOrb('speaking'); setBars('sp'); setSt('Agent speaking...','سنیں...'); };
+  u.onend = () => { if(vState!=='done'){ setOrb('idle'); setBars(false); setSt('Tap mic to reply','جواب دینے کے لیے دبائیں'); } };
+  window.speechSynthesis.speak(u);
+}
+
+function handleOrb(){
+  if(vState==='thinking') return;
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if(!SR){ addBubble('⚠️ Web Speech API not supported. Use Chrome or Edge.','err',false); return; }
+  if(vState==='idle'||vState==='done'){
+    if(hist.length===0){ startConversation(); } else { startListening(); }
+  } else if(vState==='listening') stopListening();
+}
+
+function startConversation(){
+  hist = []; demoIdx = 0;
+  document.getElementById('chatBox').innerHTML = '';
+  document.getElementById('quickBtns').style.display = 'none';
+  vState = 'thinking'; setOrb('thinking'); setSt('Connecting...','');
+  callAI('مجھے اپوائنٹمنٹ بک کرنی ہے', true);
+}
+function startListening(){
+  recog = makeRecog(); if(!recog) return;
+  vState = 'listening';
+  try{ recog.start(); } catch(e){ console.warn(e); }
+}
+function stopListening(){
+  if(recog){ try{ recog.stop(); }catch(e){} }
+  vState = 'idle'; setOrb('idle'); setBars(false); setSt('Tap to continue','');
+}
+
+function makeRecog(){
+  if(!SR) return null;
+  const r = new SR();
+  r.lang='ur-PK'; r.continuous=false; r.interimResults=true;
+  r.onstart = () => {
+    isListening = true;
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    setOrb('listening'); setSt('سن رہا ہوں...','بولیں پھر رکیں'); setBars('active');
+    const lt = document.getElementById('liveText');
+    lt.className = 'live-txt on';
+  };
+  r.onresult = (e) => {
+    let interim='', final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal) final += e.results[i][0].transcript;
+      else interim += e.results[i][0].transcript;
+    }
+    document.getElementById('liveText').textContent = final || interim;
+    if(final) onUserSpeak(final.trim());
+  };
+  r.onerror = (e) => {
+    isListening = false; setBars(false);
+    document.getElementById('liveText').className = 'live-txt';
+    if(e.error==='not-allowed') addBubble('⚠️ Mic access denied. Allow microphone in browser settings.','err',false);
+    else if(e.error==='no-speech') setSt('No speech — tap again','دوبارہ کوشش کریں');
+    setOrb('idle'); vState = 'idle';
+  };
+  r.onend = () => {
+    isListening = false; setBars(false);
+    document.getElementById('liveText').className = 'live-txt';
+    if(vState==='listening'){ setOrb('idle'); vState='idle'; setSt('Tap mic to continue',''); }
+  };
+  return r;
+}
+
+function sendQuick(txt){
+  document.getElementById('quickBtns').style.display = 'none';
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  addBubble(txt,'user');
+  vState='thinking'; setOrb('thinking'); setSt('سوچ رہا ہوں...','');
+  callAI(txt, hist.length===0);
+}
+function onUserSpeak(txt){
+  vState='thinking'; setOrb('thinking');
+  document.getElementById('liveText').className='live-txt';
+  addBubble(txt,'user'); setSt('سوچ رہا ہوں...','');
+  callAI(txt, false);
+}
+
+async function callAI(msg, isFirst){
+  if(isFirst) hist = [];
+  hist.push({role:'user', parts:[{text: msg}]});
+
+  if(!GEMINI_KEY){
+    demoReply(isFirst); return;
+  }
+
+  try{
+    const body = {
+      system_instruction: { parts:[{text: SYSTEM_PROMPT}] },
+      contents: hist
+    };
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d = await r.json();
+    const reply = d.candidates?.[0]?.content?.parts?.[0]?.text || 'معذرت، دوبارہ کوشش کریں۔';
+    hist.push({role:'model', parts:[{text: reply}]});
+    onReply(reply);
+  } catch(e){
+    addBubble('⚠️ AI error: '+e.message,'err',false);
+    setOrb('idle'); vState='idle'; setSt('Error','');
+  }
+}
+
+function demoReply(isFirst){
+  if(isFirst) demoIdx=0;
+  setTimeout(()=>{
+    const reply = demoIdx < DEMO_REPLIES.length ? DEMO_REPLIES[demoIdx++] : DEMO_REPLIES[DEMO_REPLIES.length-1];
+    hist.push({role:'model', parts:[{text: reply}]});
+    onReply(reply);
+  }, 900);
+}
+
+function onReply(reply){
+  const hasBooking = reply.includes('BOOKING_DATA:');
+  const displayText = reply.replace(/BOOKING_DATA:.*/,'').trim();
+  addBubble(displayText,'agent');
+  speak(displayText);
+  if(hasBooking){
+    const m = reply.match(/BOOKING_DATA:(\{.*?\})/);
+    let bData = {};
+    if(m){ try{ bData = JSON.parse(m[1]); }catch(e){} }
+    vState='done'; setOrb('idle'); setBars(false);
+    setSt('✓ Booking ready','WhatsApp کھل رہا ہے...');
+    document.getElementById('quickBtns').style.display='flex';
+    const msg = `🏥 *PhysioHub — New Appointment*\n\n👤 *Patient:* ${bData.name||'—'}\n📞 *Phone:* ${bData.phone||'—'}\n🩺 *Service:* ${bData.service||'—'}\n📍 *Branch:* ${bData.branch||'—'}\n📅 *Date:* ${bData.date||'Not specified'}\n⏰ *Time:* ${bData.time||'—'}\n\n_Sent via PhysioHub website_`;
+    setTimeout(()=>{
+      const wb = document.createElement('div');
+      wb.className='bubble wa-sent';
+      wb.innerHTML='✓ Booking sent to WhatsApp';
+      document.getElementById('chatBox').appendChild(wb);
+      window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank');
+    }, 1500);
+  } else {
+    if(!document.getElementById('ttsToggle').checked){
+      setOrb('idle'); setBars(false); setSt('Tap mic to reply','');
+    } else { vState='idle'; }
+  }
+}
+</script>
+</body>
+</html>
