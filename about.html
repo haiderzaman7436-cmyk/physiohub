@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — PhysioHub Gujranwala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ABOUT */
+.about-story{ padding:80px 5%; background:var(--white); }
+.story-grid{ display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.story-img-wrap{ position:relative; }
+.story-img-box{ background:var(--dark2); border-radius:20px; padding:48px 40px; text-align:center; }
+.sib-big{ font-family:'Cormorant Garamond',serif; font-size:72px; color:var(--em3); font-weight:700; line-height:1; }
+.sib-label{ color:rgba(255,255,255,0.35); font-size:12px; letter-spacing:2px; text-transform:uppercase; margin-top:8px; }
+.story-badge{ position:absolute; bottom:-18px; right:-18px; background:var(--gold); padding:16px 20px; border-radius:12px; text-align:center; }
+.sb-num{ font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--dark); font-weight:700; line-height:1; }
+.sb-lbl{ color:rgba(13,26,20,0.6); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+.story-right .sec-desc{ margin-bottom:24px; }
+.story-points{ display:flex; flex-direction:column; gap:16px; margin-bottom:30px; }
+.sp{ display:flex; gap:13px; align-items:flex-start; }
+.sp-dot{ width:20px; height:20px; background:rgba(11,94,78,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.sp-dot::after{ content:''; width:7px; height:7px; background:var(--em2); border-radius:50%; }
+.sp-text{ color:var(--t2); font-size:14px; line-height:1.7; }
+.sp-text strong{ color:var(--t1); font-weight:600; }
+/* VALUES */
+.values-section{ padding:80px 5%; background:var(--cream); }
+.values-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+.val-card{ background:var(--white); border-radius:14px; padding:28px; border:1px solid rgba(0,0,0,0.055); transition:.3s; }
+.val-card:hover{ transform:translateY(-3px); box-shadow:0 8px 28px rgba(11,94,78,0.08); }
+.val-ic{ width:48px; height:48px; background:rgba(11,94,78,0.07); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+.val-ic svg{ width:22px; height:22px; stroke:var(--em2); fill:none; stroke-width:1.8; }
+.val-name{ font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.val-desc{ color:var(--t3); font-size:13.5px; line-height:1.7; }
+/* TEAM */
+.team-section{ padding:80px 5%; background:var(--white); }
+.team-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+.team-card{ background:var(--ivory); border-radius:16px; overflow:hidden; border:1px solid rgba(0,0,0,0.055); transition:.3s; }
+.team-card:hover{ transform:translateY(-4px); box-shadow:0 10px 32px rgba(11,94,78,0.09); }
+.tc-avatar{ background:var(--dark2); padding:40px; text-align:center; }
+.tc-initials{ width:72px; height:72px; border-radius:50%; background:var(--em2); display:flex; align-items:center; justify-content:center; margin:0 auto; font-family:'Cormorant Garamond',serif; font-size:26px; color:#fff; font-weight:700; }
+.tc-body{ padding:22px; }
+.tc-name{ font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; color:var(--t1); margin-bottom:3px; }
+.tc-role{ color:var(--em2); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin-bottom:10px; }
+.tc-desc{ color:var(--t3); font-size:13px; line-height:1.65; }
+/* STATS */
+.stats-banner{ background:var(--dark); padding:72px 5%; text-align:center; }
+.stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px; max-width:800px; margin:0 auto; }
+.stat-item .sn{ font-family:'Cormorant Garamond',serif; font-size:52px; color:#fff; font-weight:700; line-height:1; }
+.stat-item .sn span{ color:var(--gold); }
+.stat-item .sl{ color:rgba(255,255,255,0.32); font-size:11px; text-transform:uppercase; letter-spacing:1.2px; margin-top:6px; }
+/* REVIEWS */
+.reviews-section{ padding:80px 5%; background:var(--cream); }
+.reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
+.review-card{ background:var(--white); border-radius:14px; padding:24px; border:1px solid rgba(0,0,0,0.055); }
+.rc-stars{ color:var(--gold); font-size:14px; margin-bottom:12px; }
+.rc-text{ color:var(--t2); font-size:13.5px; line-height:1.7; margin-bottom:14px; font-style:italic; }
+.rc-by{ display:flex; align-items:center; gap:9px; }
+.rc-av{ width:32px; height:32px; border-radius:50%; background:var(--em2); display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; font-weight:700; }
+.rc-name{ color:var(--t1); font-size:13px; font-weight:500; }
+.rc-date{ color:var(--t3); font-size:11px; }
+@media(max-width:860px){
+  .story-grid,.values-grid,.team-grid,.reviews-grid{ grid-template-columns:1fr; }
+  .stats-grid{ grid-template-columns:repeat(2,1fr); }
+  .story-badge{ display:none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6 2 3 6 3 10c0 5 4 8 9 10 5-2 9-5 9-10 0-4-3-8-9-8z"/><path d="M12 7v5l3 3"/></svg></div>
+    <div class="logo-text">PhysioHub <small>Rehabilitation & Fitness</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="booking.html">Book</a></li>
+  </ul>
+  <a href="https://wa.me/923010704003" class="nav-wa" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0z"/></svg>
+    WhatsApp
+  </a>
+  <button class="ham" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="locations.html">Locations</a><a href="booking.html">Book Appointment</a>
+</div>
+
+<div class="page-header">
+  <div class="ph-eyebrow">Our Story</div>
+  <h1 class="ph-title">About PhysioHub</h1>
+  <p class="ph-desc">Gujranwala's most trusted physiotherapy centre — dedicated to restoring health and improving lives.</p>
+</div>
+
+<!-- STORY -->
+<section class="about-story">
+  <div class="story-grid">
+    <div class="story-img-wrap">
+      <div class="story-img-box">
+        <div class="sib-big">4.9★</div>
+        <div class="sib-label">Google Rating · 51 Reviews</div>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:10px">
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px;text-align:left;border-left:2px solid var(--em2)">
+            <div style="color:rgba(255,255,255,0.55);font-size:12.5px;line-height:1.6">"Great improvement in mobility and pain relief. Highly recommend!"</div>
+            <div style="color:rgba(255,255,255,0.25);font-size:11px;margin-top:6px">— Verified Patient</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px;text-align:left;border-left:2px solid var(--gold)">
+            <div style="color:rgba(255,255,255,0.55);font-size:12.5px;line-height:1.6">"Sessions are goal oriented. Patients feel real progress regularly."</div>
+            <div style="color:rgba(255,255,255,0.25);font-size:11px;margin-top:6px">— Verified Patient</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-badge">
+        <div class="sb-num">2</div>
+        <div class="sb-lbl">Branches in GRW</div>
+      </div>
+    </div>
+    <div class="story-right">
+      <div class="sec-eyebrow">Who We Are</div>
+      <h2 class="sec-title">Gujranwala's #1 Physiotherapy Centre</h2>
+      <p class="sec-desc">PhysioHub Rehabilitation & Fitness Center was founded with a single purpose: to deliver world-class physiotherapy care to the people of Gujranwala. With two conveniently located branches, we serve patients from across the city.</p>
+      <div class="story-points">
+        <div class="sp"><div class="sp-dot"></div><div class="sp-text"><strong>Evidence-based practice</strong> — every treatment is grounded in the latest physiotherapy research and clinical guidelines.</div></div>
+        <div class="sp"><div class="sp-dot"></div><div class="sp-text"><strong>Patient-centered care</strong> — we listen first. Your goals shape every aspect of your treatment plan.</div></div>
+        <div class="sp"><div class="sp-dot"></div><div class="sp-text"><strong>Specialized expertise</strong> — from pediatric CP therapy to stroke rehabilitation, we have dedicated specialists for every condition.</div></div>
+        <div class="sp"><div class="sp-dot"></div><div class="sp-text"><strong>Modern facilities</strong> — clean, well-equipped clinics with the latest rehabilitation equipment at both branches.</div></div>
+      </div>
+      <a href="booking.html" class="btn-primary">Book Your Assessment →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="section-head" style="text-align:center">
+    <div class="sec-eyebrow">What Drives Us</div>
+    <h2 class="sec-title" style="color:var(--t1)">Our Core Values</h2>
+  </div>
+  <div class="values-grid">
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="val-name">Excellence</div><p class="val-desc">We hold ourselves to the highest clinical standards. Every session is delivered with expertise, precision and genuine care for the patient's wellbeing.</p></div>
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="val-name">Compassion</div><p class="val-desc">Illness and injury are stressful. We create a warm, supportive environment where patients feel heard, respected and genuinely cared for throughout their journey.</p></div>
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="val-name">Goal-Orientation</div><p class="val-desc">We don't just treat symptoms — we help patients achieve meaningful goals. Whether it's walking again or returning to the cricket pitch, we're with you every step.</p></div>
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="val-name">Innovation</div><p class="val-desc">From AI-powered Urdu voice booking to evidence-based treatment protocols, we continuously innovate to deliver better care and a better patient experience.</p></div>
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="val-name">Community</div><p class="val-desc">PhysioHub is more than a clinic — it's a part of the Gujranwala community. We're committed to making quality physiotherapy accessible to everyone in our city.</p></div>
+    <div class="val-card"><div class="val-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="val-name">Integrity</div><p class="val-desc">We are honest with our patients about what to expect, transparent about costs, and always act in the best interest of the people we serve. Trust is earned through honesty.</p></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="sec-eyebrow" style="color:var(--gold2);margin-bottom:16px">PhysioHub By Numbers</div>
+  <div class="stats-grid">
+    <div class="stat-item"><div class="sn">4.9<span>★</span></div><div class="sl">Google Rating</div></div>
+    <div class="stat-item"><div class="sn">51<span>+</span></div><div class="sl">Happy Patients</div></div>
+    <div class="stat-item"><div class="sn">2</div><div class="sl">Branches</div></div>
+    <div class="stat-item"><div class="sn">6</div><div class="sl">Specialties</div></div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div style="text-align:center">
+    <div class="sec-eyebrow">The Team</div>
+    <h2 class="sec-title">Our Specialists</h2>
+    <p class="sec-desc" style="margin:0 auto 0 auto">Qualified, experienced physiotherapists dedicated to your recovery.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="tc-avatar"><div class="tc-initials">SK</div></div>
+      <div class="tc-body">
+        <div class="tc-name">Dr. Shahrukh Khan</div>
+        <div class="tc-role">Chief Physiotherapist & Founder</div>
+        <p class="tc-desc">Specialist in orthopedic rehabilitation and sports injury with extensive clinical experience. Passionate about goal-oriented patient care.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="tc-avatar"><div class="tc-initials" style="background:var(--rose2)">PT</div></div>
+      <div class="tc-body">
+        <div class="tc-name">Pediatric Team</div>
+        <div class="tc-role">Pediatric & CP Specialists</div>
+        <p class="tc-desc">Our pediatric therapists specialize in CP children and developmental delays, bringing warmth and expertise to every session.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="tc-avatar"><div class="tc-initials" style="background:var(--gold)">NS</div></div>
+      <div class="tc-body">
+        <div class="tc-name">Neuro & Geriatric Team</div>
+        <div class="tc-role">Stroke & Senior Care</div>
+        <p class="tc-desc">Dedicated therapists for stroke rehabilitation and geriatric care, helping patients restore independence and quality of life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div style="text-align:center">
+    <div class="sec-eyebrow">Patient Stories</div>
+    <h2 class="sec-title">What Our Patients Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"Great improvement in mobility and pain relief after my knee surgery. The team is incredibly professional and caring. Highly recommend PhysioHub!"</p><div class="rc-by"><div class="rc-av">A</div><div><div class="rc-name">Ahmad K.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"Sessions are goal oriented. Patients feel real progress regularly. My son's CP therapy has improved his movement dramatically. Forever grateful."</p><div class="rc-by"><div class="rc-av">M</div><div><div class="rc-name">Muhammad R.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"Friendly staff, clean ambiance, very helpful in recovery. After my stroke, I never thought I'd walk this well again. PhysioHub made it possible."</p><div class="rc-by"><div class="rc-av">S</div><div><div class="rc-name">Samina A.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"Excellent sports injury management. I returned to playing cricket in record time. The physiotherapists really understand athletes' needs."</p><div class="rc-by"><div class="rc-av">U</div><div><div class="rc-name">Usman T.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"My mother is 72 and after her hip fracture we were worried. The geriatric team at PhysioHub is exceptional. She's walking independently now!"</p><div class="rc-by"><div class="rc-av">F</div><div><div class="rc-name">Fatima N.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+    <div class="review-card"><div class="rc-stars">★★★★★</div><p class="rc-text">"The Urdu voice booking agent is a brilliant idea! Made it so easy to book for my elderly father who doesn't use apps. Very innovative clinic."</p><div class="rc-by"><div class="rc-av">Z</div><div><div class="rc-name">Zubair M.</div><div class="rc-date">Verified Google Review</div></div></div></div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<a class="wa-float" href="https://wa.me/923010704003" target="_blank">
+  <div class="wa-badge-float"></div>
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0z"/></svg>
+</a>
+<script src="shared.js"></script>
+</body>
+</html>

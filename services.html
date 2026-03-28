@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — PhysioHub Gujranwala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+#services{ padding:72px 5%; background:var(--white); }
+.services-intro{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-bottom:72px; }
+.si-left .sec-desc{ max-width:420px; margin-bottom:28px; }
+.si-stats{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.si-stat{ background:var(--ivory); border-radius:12px; padding:20px; border:1px solid rgba(0,0,0,0.055); text-align:center; }
+.si-num{ font-family:'Cormorant Garamond',serif; font-size:36px; color:var(--em2); font-weight:700; line-height:1; }
+.si-lbl{ color:var(--t3); font-size:12px; margin-top:5px; }
+.services-full{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+.svc-big{ background:var(--ivory); border:1px solid rgba(0,0,0,0.055); border-radius:16px; padding:32px; transition:.3s; position:relative; overflow:hidden; }
+.svc-big::before{ content:''; position:absolute; top:0; right:0; width:120px; height:120px; background:radial-gradient(circle,rgba(11,94,78,0.06) 0%,transparent 70%); pointer-events:none; }
+.svc-big:hover{ transform:translateY(-4px); box-shadow:0 12px 36px rgba(11,94,78,0.1); border-color:rgba(11,94,78,0.14); }
+.svc-b-head{ display:flex; align-items:flex-start; gap:16px; margin-bottom:18px; }
+.svc-b-icon{ width:52px; height:52px; background:rgba(11,94,78,0.08); border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.svc-b-icon svg{ width:24px; height:24px; stroke:var(--em2); fill:none; stroke-width:1.8; }
+.svc-b-name{ font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.svc-b-tag{ background:rgba(11,94,78,0.08); color:var(--em2); padding:2px 9px; border-radius:4px; font-size:10.5px; font-weight:600; display:inline-block; }
+.svc-b-desc{ color:var(--t2); font-size:14px; line-height:1.75; margin-bottom:18px; }
+.svc-conditions{ display:flex; flex-wrap:wrap; gap:6px; }
+.cond-tag{ background:var(--white); border:1px solid rgba(0,0,0,0.07); color:var(--t3); padding:4px 11px; border-radius:5px; font-size:12px; }
+.svc-cta{ margin-top:18px; }
+/* CTA BANNER */
+.cta-banner{ background:var(--dark); padding:72px 5%; text-align:center; }
+.cta-banner .sec-title{ color:#fff; margin-bottom:14px; }
+.cta-banner p{ color:rgba(255,255,255,0.42); font-size:15px; max-width:460px; margin:0 auto 32px; line-height:1.75; }
+.cta-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+@media(max-width:820px){
+  .services-intro{ grid-template-columns:1fr; }
+  .services-full{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6 2 3 6 3 10c0 5 4 8 9 10 5-2 9-5 9-10 0-4-3-8-9-8z"/><path d="M12 7v5l3 3"/></svg></div>
+    <div class="logo-text">PhysioHub <small>Rehabilitation & Fitness</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="booking.html">Book</a></li>
+  </ul>
+  <a href="https://wa.me/923010704003" class="nav-wa" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0z"/></svg>
+    WhatsApp
+  </a>
+  <button class="ham" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="locations.html">Locations</a><a href="booking.html">Book Appointment</a>
+</div>
+
+<div class="page-header">
+  <div class="ph-eyebrow">What We Treat</div>
+  <h1 class="ph-title">Our Services</h1>
+  <p class="ph-desc">Evidence-based physiotherapy for every condition, every stage of life — from newborns to seniors.</p>
+</div>
+
+<section id="services">
+  <div class="services-intro">
+    <div class="si-left">
+      <div class="sec-eyebrow">Expert Care</div>
+      <h2 class="sec-title">Goal-Oriented Rehabilitation</h2>
+      <p class="sec-desc">Every treatment plan at PhysioHub is designed around your specific goals — whether that's returning to sport, regaining independence, or living pain-free.</p>
+      <a href="booking.html" class="btn-primary">Book Appointment →</a>
+    </div>
+    <div class="si-stats">
+      <div class="si-stat"><div class="si-num">4.9★</div><div class="si-lbl">Google Rating</div></div>
+      <div class="si-stat"><div class="si-num">51+</div><div class="si-lbl">Reviews</div></div>
+      <div class="si-stat"><div class="si-num">2</div><div class="si-lbl">Branches</div></div>
+      <div class="si-stat"><div class="si-num">100%</div><div class="si-lbl">Goal-Oriented</div></div>
+    </div>
+  </div>
+
+  <div class="services-full">
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-6-6z"/><path d="M9 3v6h6M12 11v6M9 14h6"/></svg></div>
+        <div><div class="svc-b-name">Orthopedic Rehabilitation</div><span class="svc-b-tag">Most Popular</span></div>
+      </div>
+      <p class="svc-b-desc">Comprehensive treatment for joint, bone and muscle conditions. Our orthopedic physiotherapists design evidence-based programs to reduce pain, restore movement, and prevent future injury. We specialize in post-surgical recovery to get you back on your feet faster.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">Back Pain</span><span class="cond-tag">Knee Injury</span><span class="cond-tag">Shoulder Pain</span>
+        <span class="cond-tag">Hip Replacement</span><span class="cond-tag">Fracture Recovery</span><span class="cond-tag">Disc Issues</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-6 0-8 2-8 4v2h16v-2c0-2-2-4-8-4z"/></svg></div>
+        <div><div class="svc-b-name">Pediatric Therapy</div><span class="svc-b-tag">CP Specialists</span></div>
+      </div>
+      <p class="svc-b-desc">Specialized physiotherapy for children with Cerebral Palsy, developmental delays, and neurodevelopmental conditions. Our pediatric therapists create child-friendly, engaging sessions that make therapy feel like play while achieving meaningful milestones.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">Cerebral Palsy</span><span class="cond-tag">Walking Delays</span><span class="cond-tag">Muscle Weakness</span>
+        <span class="cond-tag">Motor Delays</span><span class="cond-tag">Balance Issues</span><span class="cond-tag">Coordination</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div><div class="svc-b-name">Sports Injury</div><span class="svc-b-tag">Athletes</span></div>
+      </div>
+      <p class="svc-b-desc">Performance-focused recovery designed for athletes at every level. We understand the demands of sport and create rehabilitation programs that don't just heal the injury — they improve performance. Return to competition stronger, faster, and with better injury resilience.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">ACL Tear</span><span class="cond-tag">Ankle Sprain</span><span class="cond-tag">Muscle Strain</span>
+        <span class="cond-tag">Tennis Elbow</span><span class="cond-tag">Runner's Knee</span><span class="cond-tag">Shoulder Dislocation</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div><div class="svc-b-name">Stroke Rehabilitation</div><span class="svc-b-tag">Neurological</span></div>
+      </div>
+      <p class="svc-b-desc">Neurological physiotherapy to help stroke survivors restore movement, coordination and independence. Our therapists use proven neuroplasticity-based techniques to re-train the brain and rebuild functional abilities, supporting both patients and their families throughout recovery.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">Hemiplegia</span><span class="cond-tag">Gait Training</span><span class="cond-tag">Balance</span>
+        <span class="cond-tag">Arm Function</span><span class="cond-tag">Spasticity</span><span class="cond-tag">Independence</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div>
+        <div><div class="svc-b-name">Geriatric Care</div><span class="svc-b-tag">Senior Specialists</span></div>
+      </div>
+      <p class="svc-b-desc">Musculoskeletal physiotherapy tailored for older adults. We focus on improving balance to prevent falls, building strength for daily activities, managing chronic pain, and enhancing overall quality of life. Gentle, effective care delivered with patience and respect.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">Fall Prevention</span><span class="cond-tag">Arthritis</span><span class="cond-tag">Osteoporosis</span>
+        <span class="cond-tag">Hip Fracture</span><span class="cond-tag">Parkinson's</span><span class="cond-tag">Chronic Pain</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+
+    <div class="svc-big">
+      <div class="svc-b-head">
+        <div class="svc-b-icon"><svg viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></div>
+        <div><div class="svc-b-name">Fitness Center</div><span class="svc-b-tag">Wellness</span></div>
+      </div>
+      <p class="svc-b-desc">Supervised exercise programs designed by our physiotherapy team for strength, mobility, flexibility and overall wellness. Unlike a regular gym, every program here is medically guided — ensuring you exercise safely and effectively to achieve lasting results.</p>
+      <div class="svc-conditions">
+        <span class="cond-tag">Strength Training</span><span class="cond-tag">Weight Loss</span><span class="cond-tag">Flexibility</span>
+        <span class="cond-tag">Core Strength</span><span class="cond-tag">Post-Recovery</span><span class="cond-tag">General Fitness</span>
+      </div>
+      <div class="svc-cta"><a href="booking.html" class="btn-primary" style="font-size:13px;padding:10px 18px">Book This Service →</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="sec-eyebrow" style="color:var(--gold2)">Ready to Start?</div>
+  <h2 class="sec-title" style="color:#fff">Book Your First Session Today</h2>
+  <p>Take the first step toward recovery. Our therapists will assess your condition and create a personalized treatment plan.</p>
+  <div class="cta-btns">
+    <a href="booking.html" class="btn-primary">Book Appointment →</a>
+    <a href="https://wa.me/923010704003?text=السلام علیکم! Services کے بارے میں پوچھنا تھا۔" class="btn-wa" target="_blank">Chat on WhatsApp</a>
+    <a href="tel:03010704003" class="btn-ghost">📞 0301 070 4003</a>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<a class="wa-float" href="https://wa.me/923010704003" target="_blank">
+  <div class="wa-badge-float"></div>
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.005 0C5.374 0 0 5.373 0 12c0 2.117.554 4.104 1.522 5.83L0 24l6.335-1.652A11.955 11.955 0 0012.005 24C18.636 24 24 18.627 24 12S18.636 0 12.005 0z"/></svg>
+</a>
+<script src="shared.js"></script>
+</body>
+</html>
